@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="icon" href="{{ url_for('static', filename='images/main.jpg') }}" type="image/gif">
+  <title>Doctor Dashboard - HealthGuard</title>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.css') }}">
+  <link href="{{ url_for('static', filename='css/font-awesome.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/responsive.css') }}" rel="stylesheet">
+</head>
+<body>
+  <!-- Modern Navigation -->
+  <nav class="nav-modern">
+    <div class="nav-container">
+      <a href="{{ url_for('index') }}" class="nav-brand">
+        <i class="fa fa-heartbeat" style="margin-right: 8px;"></i>
+        HealthGuard
+      </a>
+      <div class="nav-links">
+        <span style="color: var(--text-secondary); margin-right: var(--space-md);">Dr. {{ doctor_name }}</span>
+        <a href="{{ url_for('doctor_logout') }}" class="btn-modern btn-outline btn-sm">
+          <i class="fa fa-sign-out" style="margin-right: 4px;"></i>
+          Logout
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-container animate-fadeIn">
+    <div class="dashboard-header">
+      <h1 class="dashboard-title animate-fadeInUp">
+        <i class="fa fa-user-md" style="margin-right: 12px; color: var(--primary-color);"></i>
+        Doctor Dashboard
+      </h1>
+      <p class="dashboard-subtitle animate-fadeInUp" style="animation-delay: 0.2s;">
+        Welcome, Dr. {{ doctor_name }}! Monitor patient health and manage readmission risks.
+      </p>
+    </div>
+
+    <!-- Quick Stats -->
+    <!-- Main Patient Reports Section -->
+    <div class="card-modern card-gradient animate-fadeInUp" style="animation-delay: 0.4s; background: var(--gradient-primary); min-height: 400px; display: flex; flex-direction: column; justify-content: center; text-align: center;">
+      <div style="display: flex; align-items: center; justify-content: center; width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 50%; margin: 0 auto var(--space-xl); backdrop-filter: blur(10px);">
+        <i class="fa fa-clipboard" style="font-size: 40px; color: white;"></i>
+      </div>
+      <h2 class="card-title" style="font-size: var(--text-3xl); margin-bottom: var(--space-lg);">Patient Health Reports</h2>
+      <p class="card-content" style="font-size: var(--text-lg); margin-bottom: var(--space-2xl); max-width: 600px; margin-left: auto; margin-right: auto;">
+        Access comprehensive patient health reports, risk assessments, readmission predictions, and detailed analytics to support your clinical decision-making.
+      </p>
+      <div style="display: flex; gap: var(--space-lg); justify-content: center; flex-wrap: wrap;">
+        <a href="{{ url_for('doctor_reports') }}" class="btn-modern btn-lg" style="background: rgba(255,255,255,0.9); color: var(--primary-color); border: none; font-weight: 700; padding: var(--space-lg) var(--space-2xl);">
+          <i class="fa fa-eye" style="margin-right: 12px;"></i>
+          View All Patient Reports
+        </a>
+        <a href="/doctor/ehr" class="btn-modern btn-lg" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid rgba(255,255,255,0.3); padding: var(--space-lg) var(--space-2xl);">
+          <i class="fa fa-file-text-o" style="margin-right: 12px;"></i>
+          EHR Approvals
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid-modern grid-3 animate-fadeInUp" style="animation-delay: 0.6s; margin-top: var(--space-3xl);">
+      <div class="card-modern text-center" style="background: var(--background-primary); border-left: 4px solid var(--success);">
+        <div style="background: var(--gradient-success); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 24px;">
+          <i class="fa fa-users"></i>
+        </div>
+        <h3 class="card-title" style="color: var(--success); margin-bottom: var(--space-sm);">Patient Reports</h3>
+        <p style="color: var(--text-secondary); font-size: var(--text-sm);">Comprehensive health analytics</p>
+      </div>
+      <div class="card-modern text-center" style="background: var(--background-primary); border-left: 4px solid var(--info);">
+        <div style="background: var(--gradient-secondary); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 24px;">
+          <i class="fa fa-file-text-o"></i>
+        </div>
+        <h3 class="card-title" style="color: var(--info); margin-bottom: var(--space-sm);">EHR Requests</h3>
+        <p style="color: var(--text-secondary); font-size: var(--text-sm);">Pending approvals</p>
+      </div>
+      <div class="card-modern text-center" style="background: var(--background-primary); border-left: 4px solid var(--warning);">
+        <div style="background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 24px;">
+          <i class="fa fa-exclamation-triangle"></i>
+        </div>
+        <h3 class="card-title" style="color: var(--warning); margin-bottom: var(--space-sm);">High Risk Patients</h3>
+        <p style="color: var(--text-secondary); font-size: var(--text-sm);">Require attention</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
